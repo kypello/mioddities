@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Booty Boutique</title>
+        <link rel="stylesheet" href="../../styles.css" type="text/css">
+        <script src="../../jquery-4.0.0.min.js"></script>
+        <script src="../../setup_navbar.js"></script>
+        <link rel="icon" type="image/x-icon" href="/favicon.png">
+    </head>
+    <body>
+        <h1>Booty Boutique</h1>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+        
+        <h2 id="money">More Money Shenanigans</h2>
+
+        <p>Here's a breakdown of the different items available for purchase in the Booty Boutique:</p>
+
+        <div class="code_container">
+            <pre class="code">
+<com>----    REQUIRED    ----</com>
+<var>sign</var>                : <str>5</str>
+<var>mirror</var>              : <str>15</str>
+<var>saw</var>                 : <str>25</str>
+<var>ship's horn</var>         : <str>40</str>
+<var>map piece</var>           : <str>figurehead trade</str>
+<com>----    OPTIONAL    ----</com>
+<var>feather pen</var>         : <str>10</str>
+<var>wreath</var>              : <str>20</str>
+<var>pirate hat</var>          : <str>30</str>
+<var>hub cap</var>             : <str>50</str>
+<var>rock and roll plate</var> : <str>199</str></pre>
+        </div>
+
+        <p>The "optional" items are useless, and the antique dealer will let you return any of them for full price. The "required" items cannot be returned once purchased.</p>
+        
+        <img src="sellexample.gif" class="screenshot">
+
+        <p>The fact that items can be bought and returned like this lets us break the game in an interesting way, and it <a href="../laundry/#money">involves polishing Frank's peg leg</a>. Essentially, Frank will continue giving us money, <i>so long as the amount we are currently carrying is less than 5,912</i>. This is meant to stop us from chartering Captain Kate's ship, which costs 6,000 pieces of eight.</p>
+
+        <p>But if we were to, say, buy the collector's plate, then spend several hours grinding the peg leg until we have at least 5,801, and <i>then</i> sell back the plate, we'd actually now have enough for Kate's ship! This means it's (theoretically) possible to skip the spitting contest entirely, but it would be extremely slow and tedious to actually execute.</p>
+
+        <p>However, if we were to skip buying the drinks from the Bloody Lip using this trick...</p>
+
+        <img src="part3softlocked.png" class="screenshot">
+
+        <p>...we'd end up softlocked later in LeChuck's Fortress.</p>
+
+        <h2>Sword grater?</h2>
+
+        <p>The programmers apparently didn't know what the rectangular beige object behind the counter is supposed to be. When moused over, it will be tagged as either "sword sheath?" or "cheese grater?". The game flips a coin to decide what to call it every time you mouse over it.</p>
+
+        <img src="swordgrater.gif" class="screenshot">
+
+        <p>Even the antique dealer doesn't know what it is.</p>
+
+        <img src="cheesesheath.png" class="screenshot">
+
+        <h2>Chatty Parrot</h2>
+
+        <p>The parrot will say something if we try to talk to it, but it says something different depending on what's been said most recently!</p>
+
+        <img src="parrot.gif" class="screenshot">
+
+        <p>The way this works is that every single item in the shop has a unique "parrot line" assigned to it. Looking at an item will make it so the parrot says the corresponding "parrot line" the next time Guybrush talks to it. The same also applies to several dialogue options with the antique dealer.</p>
+
+        <p>The majority of these "parrot lines" are just repeating a word or phrase said by Guybrush or the dealer, but sometimes the parrot makes jokes or comments about the item, or mangles what the dealer said into something nonsensical.</p>
+
+        <p>In total, there are 37 different lines you can get the parrot to say.</p>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+    </body>
+</html>

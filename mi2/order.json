@@ -1,0 +1,16 @@
+{
+    "rooms": [
+        "bar",
+        "inn",
+        "laundry",
+        "ville",
+        "boutique"
+    ],
+    "nice_names": {
+        "bar": "Bloody Lip",
+        "inn": "Swamp Rot Inn",
+        "laundry": "Laundry",
+        "ville": "Ville de la Booty",
+        "boutique" : "Booty Boutique"
+    }
+}

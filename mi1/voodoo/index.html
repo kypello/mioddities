@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="../../styles.css" type="text/css">
         <script src="../../jquery-4.0.0.min.js"></script>
         <script src="../../setup_navbar.js"></script>
+        <link rel="icon" type="image/x-icon" href="/favicon.png">
     </head>
     <body>
         <h1>Voodoo Shop</h1>
@@ -97,7 +98,11 @@
 
         <p>One of the questions is <b>"What are the coordinates of Monkey Island?"</b>. Because players were instructed to send their date of birth along with their answers, Lucasfilm could use it to verify their answer!</p>
         
-        <p>TODO add null island glitch</p>
+        <h2>Null Island</h2>
+
+        <p>The logic for the Monkey Island coordinates actually only runs if the player says no to at least one of the Voodoo Lady's birthday guesses. The programmers seemingly didn't account for the edge case where her first guess happens to be correct. The result is that if you say yes to whatever she says first, then the Citizen of Mêlée will tell you that Monkey Island is located at 0,0.</p>
+
+        <img src="nullisland.png" class="screenshot">
 
         <div class="nav_bar">
             <div class="nav_button_container">

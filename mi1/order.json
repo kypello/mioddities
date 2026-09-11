@@ -11,7 +11,8 @@
         "forest",
         "shipyard",
         "smirk",
-        "ship"
+        "ship",
+        "monkey"
     ],
     "nice_names": {
         "lookout": "Lookout",
@@ -25,6 +26,7 @@
         "forest": "Forest",
         "shipyard": "Shipyard",
         "smirk": "Smirk's House",
-        "ship": "Sea Monkey"
+        "ship": "Sea Monkey",
+        "monkey": "Monkey Clearing"
     }
 }

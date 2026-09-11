@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Swamp Rot Inn</title>
+        <link rel="stylesheet" href="../../styles.css" type="text/css">
+        <script src="../../jquery-4.0.0.min.js"></script>
+        <script src="../../setup_navbar.js"></script>
+        <link rel="icon" type="image/x-icon" href="/favicon.png">
+    </head>
+    <body>
+        <h1>Swamp Rot Inn</h1>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+        
+        <h2>Comically Large Pen</h2>
+
+        <p>The innkeeper has two unused animations. One of them has him scribbling with a large green feather pen, and the other is him reaching for the key rack on the wall behind him.</p>
+
+        <img src="innkeeperanims.gif" class="screenshot">
+
+        <p>In the final game, he's only ever shuffling papers around, but there's a broken, partially-implemented script that looks like it's supposed to make him randomly switch between the three animations every few seconds.</p>
+
+        <h2>Room Key</h2>
+
+        <p>In the Monkey Island 2 demo, the artwork for the inn contains a few differences. Most interestingly, there's a key hanging on the wall. Maybe at some point in development, the puzzle to get into Largo's room would have involved getting the key from behind the desk?</p>
+
+        <img src="demoinn.png" class="pixel_image" width="960">
+
+        <h2>Largo Analysis</h2>
+
+        <p>If we enter Largo's room while he's gone, he'll show up after a certain amount of time. The first time this happens, he will appear after 30 seconds, but after that, it will take a whopping three minutes for him to show up.</p>
+
+        <p>When he catches us the first time, he tells us to <b>"get the $#*&# out of here!"</b>.</p>
+
+        <img src="largo1.gif" class="screenshot">
+
+        <p>After that, if we spend three minutes waiting to get caught by him again, he'll randomly say one of the following five lines:</p>
+
+        <p class="doubleindent"><b>"HEY!"</b></p>
+        <p class="doubleindent"><b>"GET OUT!"</b></p>
+        <p class="doubleindent"><b>"GO AWAY!"</b></p>
+        <p class="doubleindent"><b>"Stop pestering me!"</b></p>
+        <p class="doubleindent"><b>"You again?!!"</b></p>
+
+        <img src="largo2.gif" class="screenshot">
+
+        <p>Once he's in his room, he'll stay there until we enter one of the four other areas in Woodtick, or the Scabb Island map. If we try to enter his room while he's in there, he'll randomly say one of the following five lines and then kick us out:</p>
+
+        <p class="doubleindent"><b>"What are you doing in here again?!"</b></p>
+        <p class="doubleindent"><b>"Get out of my room!!"</b></p>
+        <p class="doubleindent"><b>"Scram, kid!"</b></p>
+        <p class="doubleindent"><b>"Leave me alone!"</b></p>
+        <p class="doubleindent"><b>"I thought I told you to get out!"</b></p>
+
+        <img src="largo3.gif" class="screenshot">
+
+        <p>If we put the bucket of mud on the door, Largo will enter a special state. He will now enter the room either as soon as Guybrush moves to the left half of the screen, or after two minutes have passed.</p>
+
+        <img src="largo4.gif" class="screenshot">
+
+        <p>If we leave and re-enter the room after this cutscene, Largo will go right back to his normal behaviour. This means it's possible for him to show up and kick us out even while he's supposed to be at the laundry talking to Marty. If we then go straight to the laundry, Largo will seemingly have teleported between locations.</p>
+
+        <p>When we have the voodoo doll in our inventory, Largo will enter another special state where none of the previous rules apply. He will now stay in his room forever until we use the doll on him. The first time we enter with him in this state, he'll say:</p>
+
+        <p class="doubleindent"><b>"HEY!  What are you doing in here?!?  Get out of my room!  And stay out!"</b></p>
+
+        <img src="largo5.gif" class="screenshot">
+
+        <p>If we enter his room again after this, his behaviour becomes surprisingly elaborate. First, he will randomly string together three of the following 13 lines:</p>
+
+        <p class="doubleindent"><b>"Stop bothering me!"</b></p>
+        <p class="doubleindent"><b>"You're a pain!"</b></p>
+        <p class="doubleindent"><b>"Why are you following me around?"</b></p>
+        <p class="doubleindent"><b>"Every time I turn around you're there."</b></p>
+        <p class="doubleindent"><b>"I can't believe you're in here again."</b></p>
+        <p class="doubleindent"><b>"Didn't I kick you out of here before?!"</b></p>
+        <p class="doubleindent"><b>"It's people like you who make people like me who we are."</b></p>
+        <p class="doubleindent"><b>"You're invading my privacy."</b></p>
+        <p class="doubleindent"><b>"A man's room is his castle."</b></p>
+        <p class="doubleindent"><b>"Why can't you leave me alone?!?"</b></p>
+        <p class="doubleindent"><b>"I oughta beat you up for coming in here."</b></p>
+        <p class="doubleindent"><b>"You have some nerve, barging in here."</b></p>
+        <p class="doubleindent"><b>"How dare you come in here again."</b></p>
+
+        <p>Next, he'll randomly say one of the following three lines:</p>
+
+        <p class="doubleindent"><b>  "Get out of my face!"</b></p>
+        <p class="doubleindent"><b>"Get out of here!"</b></p>
+        <p class="doubleindent"><b>"Get away from me!"</b></p>
+
+        <p>Finally, Guybrush will randomly say one of the following four lines:</p>
+
+        <p class="doubleindent"><b>"Oops."</b></p>
+        <p class="doubleindent"><b>"Yikes."</b></p>
+        <p class="doubleindent"><b>"Sorry."</b></p>
+        <p class="doubleindent"><b>"Bye."</b></p>
+
+        <img src="largo6.gif" class="screenshot">
+
+        <h2>Largone</h2>
+
+        <p>If we put the bucket of mud on top of the door and then pick it back up, Largo will never show up unless we either put it back or leave and re-enter. We now have free rein over his room for as long as we like.</p>
+
+        <img src="bucketremove.gif" class="screenshot">
+        
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+    </body>
+</html>
