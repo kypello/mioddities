@@ -1,5 +1,6 @@
 {
     "rooms": [
+        "woodtick",
         "bar",
         "inn",
         "laundry",
@@ -7,6 +8,7 @@
         "boutique"
     ],
     "nice_names": {
+        "woodtick": "Woodtick",
         "bar": "Bloody Lip",
         "inn": "Swamp Rot Inn",
         "laundry": "Laundry",
