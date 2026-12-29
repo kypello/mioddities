@@ -2,6 +2,7 @@
     "rooms": [
         "woodtick",
         "bar",
+        "wally",
         "inn",
         "laundry",
         "ville",
@@ -10,6 +11,7 @@
     "nice_names": {
         "woodtick": "Woodtick",
         "bar": "Bloody Lip",
+        "wally": "Wally's House",
         "inn": "Swamp Rot Inn",
         "laundry": "Laundry",
         "ville": "Ville de la Booty",

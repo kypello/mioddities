@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Church</title>
+        <link rel="stylesheet" href="../../styles.css" type="text/css">
+        <script src="../../jquery-4.0.0.min.js"></script>
+        <script src="../../setup_navbar.js"></script>
+        <link rel="icon" type="image/x-icon" href="/favicon.png">
+    </head>
+    <body>
+        <h1>Church</h1>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+        
+        <h2 id="megaskip">The Megaskip</h2>
+
+        <p>By executing a precise series of actions, it's possible to trigger the ending sequence early inside the Church in the CD version, skipping most of the game.</p>
+        
+        <iframe class="screenshot" src="https://www.youtube.com/embed/KI8taDjYyJM?si=R7BGXO9tviGmaKM4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <p>In order to pull this off, we need the map, and either the compass or the note of credit. Once we have both of those, we can do the Megaskip by performing the following actions:</p>
+
+        <p>First, we send the storekeeper off to Carla's house.</p>
+
+        <p>Then we perform an item slide using either the compass or the note of credit, <a href="../store/#itemslide">as explained here</a>.</p>
+
+        <p>Next, we position Guybrush in the doorway to the Church (making sure the door is open), but we don't go inside yet.</p>
+
+        <p>Instead, we open the map, then close it, and quickly enter the Church <i>while Guybrush is putting away the map</i>.</p>
+
+        <p>Now that we're in the church, we click once to trigger the ending sequence (clicking more than once crashes the game).</p>
+
+        <p>From here, it's possible to complete the game normally, but there are some glitchy side effects. Most obviously, the priest and wedding guests are missing, the map and Shipyard have their normal music playing instead of LeChuck's theme, and the game keeps trying to put Guybrush's name next to him on the map when it shouldn't be there.</p>
+
+        <p>If we attempt the skip while Stan is active, the game tries to run both cutscenes simultaneously and goes completely off the rails.</p>
+
+        <img src="megaskipstan.gif" class="screenshot">
+
+        <p>If we land in the Alley while Shinetop is active, the game completely shits itself and freezes with a black screen.</p>
+
+        <img src="megaskipshinetop.gif" class="screenshot">
+
+        <p>And in case you're wondering what happens if we land on the Dock while Stan's waiting to see us off, it's actually impossible, because the game won't let the storekeeper chase happen after we've recruited Carla.</p>
+
+        <p>Ok, so, how does this skip work? What's actually going on here? The answer is pretty convoluted, because it involves several unrelated things all lining up perfectly, but I'll do my best to explain each of them.</p>
+
+        <p>The first thing we need to understand is that whenever the player clicks anywhere, the game runs a special script which I'm going to call the "click script". Most of the time, the click script handles basic stuff like building sentences and making Guybrush walk around, but the game can also replace it with a "special" click script whenever it wants to do something different when the player clicks.</p>
+
+        <p>For example, at the beginning of Part 3, we have to click to make Guybrush to stand up. The game switches to a unique click script that simply makes Guybrush stand, and then it switches back to the default click script.</p>
+
+        <img src="part3click.gif" class="screenshot">
+
+        <p>The important thing to remember here is that the click script is really just a regular script like any other, and the variable that tells the game which script is currently the "click script" is just a number. The only thing special about it is that whenever the player clicks, the game checks that number, and then runs whichever script is sitting in that slot.</p>
+
+        <p>So, High Street normally uses the regular click script, but if <b>the storekeeper chase is currently active</b>, it switches to its own special click script instead.</p>
+
+        <div class="code_container">
+            <pre class="code">
+<com>// on entering High Street</com>
+<key>if</key> <var>script 67</var> <key>running</key>:  <com>// script 67 is the storekeeper chase</com>
+    <var>click_script</var> = <str>201</str> <com>// script 201 is a special click script</com>
+<key>else</key>:
+    <var>click_script</var> = <str>4</str>   <com>// script 4 is the default click script</com></pre>
+        </div>
+
+        <p>Script 201 itself isn't really relevent for the Megaskip - all it does is start the "following the storekeeper" music if you click on the archway - but the <i>number</i> is important. Scripts 1-199 are all global scripts, meaning they're the same no matter which room you're in, but any script with a number <i>higher</i> than that (so, 200 and up) is a local script. This means they're different depending on which room is currently loaded. So, script 201 in High Street is completely different from, say, script 201 in the Church, even though they share the same "slot".</p>
+
+        <p>Because script 201 is a local script that only exists in High Street, the game has to make sure to change the click script back to the default as soon as you leave the area - otherwise, a click might trigger some other script in another area just because it happens to share the same slot.</p>
+
+        <p>Let's see what happens when we exit High Street:</p>
+
+        <div class="code_container">
+            <pre class="code">
+<com>// on exiting High Street</com>
+<key>if</key> <var>script 123</var> <key>not running</key>: <com>// script 123 is for looking at the map</com>
+    <var>click_script</var> = <str>4</str>       <com>// script 4 is the default click script</com></pre>
+        </div>
+
+        <p>Alright, so the game sets the click script back to the default one when we leave the area, but it makes an exception if Guybrush is opening the map (because the map is technically its own separate room).</p>
+
+        <p>I don't think this if-statement is necessary. The map sets its own click script when opened, and High Street is going to change it back to 201 either way, so there's no reason for this check to even exist - and removing the if-statement doesn't break anything, as far as I can tell.</p>
+
+        <p>However, the fact that this is programmed in this weird specific way is what makes the Megaskip possible. See, this if-statement is probably <i>meant</i> to check if the screen is changing from High Street to the map, but what it <i>actually</i> checks is whether the script that handles opening and closing the map is currently running. This <i>shouldn't</i> make any difference, because opening and closing the map happens in a cutscene, so it's not possible to make the game load any other room while this is happening... unless we performed an <a href="../store/#itemslide">item slide</a>!</p>
+
+        <img src="megaskip.gif" class="screenshot">
+
+        <p>So, here's what's happening: we get Guybrush into position, then open the map. When we close the map, the game reloads the High Street room, sees that the storekeeper chase is currently active, and sets the click script to 201. Then, <i>while Guybrush is in the middle of putting away the map</i>, we take advantage of the item slide to quickly enter the church. The game unloads High Street, so it checks whether the opening-and-closing-the-map script is running, sees that it is, and leaves the click script as-is. Now we've gotten into the church, but with the click script is still set to 201 - which, in this room, happens to be the script that triggers the ending sequence. So now, with a single click, we can execute the Megaskip and finish the game!</p>
+
+        <p>Credit to Saruya and Swimfan from the Speedy Adventures discord for discovering the Megaskip.</p>
+
+        <h2>Priest Text Colors</h2>
+
+        <p>The ghost priest only has six lines of dialogue, but he manages to use <i>three</i> different text colors in the CD version.</p>
+
+        <img src="priest1.png" class="screenshot">
+        <img src="priest2.png" class="screenshot">
+        <img src="priest3.png" class="screenshot">
+
+        <p>This guy probably has the highest ratio of text colors to dialogue lines, with an average of one color every two lines. I have literally no idea why, because in the floppy versions, he consistently uses dark green.</p>
+
+        <p>My best guess is that someone working on the CD version changed the colors because they thought that some of these lines were being shouted out by random people in the pews, even though that's clearly not the case.</p>
+
+        <h2>Ghost House</h2>
+
+        <p>An easy-to-miss visual gag is that all of the wedding guests are seated on the right side of the church, with the left side completely empty.</p>
+
+        <img src="guests.png" class="screenshot">
+
+        <p>Traditionally, the bride's family and friends sit on the left, while the groom's family and friends sit on the right. The implication here is that the wedding consists entirely of LeChuck's crew and no one else, yet they still follow traditional seating protocol, which I think is pretty funny.</p>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+    </body>
+</html>

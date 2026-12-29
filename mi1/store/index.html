@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Store</title>
+        <link rel="stylesheet" href="../../styles.css" type="text/css">
+        <script src="../../jquery-4.0.0.min.js"></script>
+        <script src="../../setup_navbar.js"></script>
+        <link rel="icon" type="image/x-icon" href="/favicon.png">
+    </head>
+    <body>
+        <h1>Store</h1>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+        
+        <h2>Employees Only</h2>
+
+        <p>In the CD version, it's possible to make Guybrush start walking behind the counter, but he'll immediately stop and turn around on his own.</p>
+        
+        <img src="counter.gif" class="screenshot">
+
+        <p>This behaviour doesn't exist in the floppy versions - Guybrush will only walk up to the front of the counter.</p>
+
+        <p>I'm not sure why this was changed for the CD version. The walkable area technically extends behind the counter in every version, but that's only so the storekeeper can go there. Maybe they accidentally made it so Guybrush could walk everywhere, and then added this behaviour as a band-aid fix to stop him going behind the counter?</p>
+
+        <h2 id="itemslide">Item Slide</h2>
+
+        <p>The going-behind-the-counter thing in the CD version lets us perform a weird trick called an <b>item slide</b>.</p>
+
+        <p>By making Guybrush walk behind the counter, then looking at the note of credit <i>while</i> Guybrush is walking, but <i>before</i> he reaches the counter, the game gets confused, and goes into this glitched state where cutscenes don't work properly.</p>
+
+        <img src="itemslide.gif" class="screenshot">
+
+        <p>Looking at the note of credit is supposed to take away control until Guybrush finishes reading it - but because we performed an item slide, we suddenly get the cursor back, and can make Guybrush walk around while reading, which isn't supposed to happen.</p>
+
+        <p>(I'm using the note of credit in this example, but there are actually a few different items that will work, such as the compass. The important part is that looking at the item takes away control, but <i>doesn't</i> stop Guybrush if he's already moving.)</p>
+
+        <p>After performing an item slide, most cutscenes will no longer take away control from the player, which has loads of weird glitchy consequences. For example, here's me moving Guybrush around with glitched animations while reading LeChuck's note:</p>
+        
+        <figure>
+            <img src="itemslide2.gif" class="screenshot">
+            <figcaption>This is presumably why it's called an "item slide".</figcaption>
+        </figure>
+
+        <p>So, why does this happen?</p>
+
+        <p>The problem stems from the game mixing two slightly-different implementations of "cutscenes".</p>
+
+        <p>Here's what's going on when Guybrush walks behind the counter, in pseudocode:</p>
+
+        <div class="code_container">
+            <pre class="code">
+<key>if</key> <var>guybrush</var> <key>behind</key> <var>counter</var>:
+    <var>cursor_visible</var> = <str>0</str>
+    <var>allow_input</var> = <str>0</str>
+
+    <key>walk</key> <var>guybrush</var> <key>to</key> <var>front_of_counter</var>
+
+    <var>cursor_visible</var> = <str>1</str>
+    <var>allow_input</var> = <str>1</str></pre>
+        </div>
+
+        <p>So far so good. There's two values that track whether the cursor is visible and whether the player can click on anything, and the game manually sets these to 0 or 1 to create a "cutscene".</p>
+
+        <p>So, with that in mind, how does the note of credit implement its cutscene?</p>
+
+        <div class="code_container">
+            <pre class="code">
+<key>start_cutscene</key>
+
+<key>say</key> <var>guybrush</var> <str>"I, the good and honorable storekeeper do hereby..."</str> <com>// etc</com>
+
+<key>end_cutscene</key></pre>
+        </div>
+
+        <p>What the heck?? It turns out SCUMM already HAS dedicated commands for starting and ending cutscenes!!</p>
+
+        <p>In other words, the note is using a "real" cutscene, while the going-behind-the-counter script is a "fake" cutscene (or a "fakescene", as Saruya of the Speedy Adventures discord calls it).</p>
+
+        <p>More importantly, what are these "start_cutscene" and "end_cutscene" terms actually <i>doing</i> behind the scenes?</p>
+
+        <div class="code_container">
+            <pre class="code">
+<key>define start_cutscene</key>:
+    <var>cursor_visible</var> -= <str>1</str>
+    <var>allow_input</var> -= <str>1</str>
+
+<key>define end_cutscene</key>:
+    <var>cursor_visible</var> += <str>1</str>
+    <var>allow_input</var> += <str>1</str></pre>
+        </div>
+
+        <p>Oh... that's a bit different. These special cutscene commands <i>increment</i> or <i>decrement</i> those values by 1, instead of setting them to 0 or 1 directly like the fakescene does.</p>
+
+        <p>I think there's a good reason for this. This setup makes it possible for the game to nest cutscenes without anything breaking - for example, the first cutscene might drop those numbers to 0, then another cutscene <i>inside that cutscene</i> might drop them again to -1. When both cutscenes end, the numbers are bumped back up to 1, and the player can control Guybrush again.</p>
+
+        <p>So, the problem comes from these two different types of cutscene clashing with each other. Let's walk through this slowly and watch what happens to those two values:</p>
+
+        <img src="itemslidevisual.gif" class="screenshot">
+
+        <p>First, we make Guybrush walk towards the right of the screen, and we start reading the note before he gets there. The game calls the "start_cutscene" command, and bumps both values down to 0.</p>
+
+        <p>Next, Guybrush reaches the counter, and triggers the script that walks him back in front. The game sets both values to 0, which does nothing because they're already 0.</p>
+
+        <p>After Guybrush bounces back from the counter, the script sets both values to 1, letting us control him again, even though he's still reading the note.</p>
+
+        <p>Finally, Guybrush finishes reading the note, and the game calls "end_cutscene", which... bumps both values up to 2!</p>
+
+        <p>So now, any time the game tries to run another cutscene, it bumps those numbers down to 1, which does nothing - and then back up to 2 when it finishes. This effectively means "real" cutscenes can no longer take control away from the player.</p>
+
+        <p>This glitched state will persist until we enter another fakescene, which resets the two values.</p>
+
+        <p>Credit to Mike from the Speedy Adventures discord for discovering this item slide trick.</p>
+
+        <h2>Disappearing Storekeeper</h2>
+
+        <p>The game won't let you follow the storekeeper after recruiting Carla. Instead, he'll simply be gone as soon as you leave the store.</p>
+
+        <img src="storekeepergone.gif" class="screenshot">
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+    </body>
+</html>

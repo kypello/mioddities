@@ -31,27 +31,46 @@
 
         <img src="parrotarchway.gif" class="screenshot">
 
-        <p>It turns out, the parrot is actually broken! It's <i>supposed</i> to randomly squawk every so often whenever Guybrush is near it, but a programming oversight causes it to never happen except under very specific circumstances.</p>
+        <p>It turns out, the parrot is actually broken! It's <i>supposed</i> to randomly squawk every so often whenever Guybrush is near it, but a bug causes it to never happen except under very specific circumstances.</p>
 
-        <p>Here's how the parrots script works:</p>
+        <p>Here's how the parrot script works, in pseudocode:</p>
 
-        <p>Roughly every 13.33 to 16.67 seconds, the parrot makes a "squawk attempt". When a squawk attempt happens, the parrot checks three different conditions:</p>
-        <p><b>Guybrush is not currently talking to the Citizen of Mêlée.</b></p>
-        <p><b>The camera is scrolled far enough to the right.</b></p>
-        <p><b>The camera is not currently scrolling.</b></p>
+        <div class="code_container">
+            <pre class="code">
+<key>loop</key>:
+    <com>// wait for a random amount of time at the start of each loop</com>
+    <var>delay_time</var> = <key>random</key>(<str>13.33</str>, <str>16.67</str>)
+    <key>wait</key> <var>delay_time</var> <key>seconds</key>
+    
+    <com>// check we're not talking to the guy, and the camera is scrolled to the right</com>
+    <key>if</key> <var>guybrush</var> <key>not talking_to</key> <var>citizen_of_melee</var>:
+        <key>if</key> <var>camera_position</var> <key>on</key> <var>right_side</var>:
+            <com>// cache camera position to temporary variable</com>
+            <var>temp</var> = <var>camera_position</var>
+            <key>wait</key> <str>1</str> <key>frame</key>
+            
+            <com>// check if camera position is same as it was last frame</com>
+            <key>if</key> <var>camera_position</var> == <var>temp</var>:
+                <key>do parrot_squawk</key></pre>
+        </div>
 
-        <p>If all three conditions are true, the attempt succeeds and the parrot squawks! Otherwise, nothing happens and the parrot waits another 13.33 to 16.67 seconds before making another attempt.</p>
-        <p>Condition #3 is where things break, however. The game tries to check that the camera isn't moving, but the way it does this is by saving the camera's position to a variable, waiting a frame, and then comparing the camera's new position to the value from before. If both numbers are the same, then the check succeeds. The problem is that instead of creating a dedicated local variable for the camera position, it just puts it into some kind of global "temp" variable, which is used all over the place for things like holding the result of maths operations - in other words, it uses a variable that <b>cannot safely be used for anything that needs to persist across multiple frames,</b> because other things might need to use it in the meantime.</p>
-        <p>While all of this is happening, there's another script running in the background which <i>also</i> uses that same variable every frame for something completely unrelated. This means that when the parrot checks the variable expecting to find the camera position from the previous frame, it instead gets a garbage number from the interfering script, and so the squawk attempt fails every time (unless the garbage number happens to be the same as the camera position, which is incredibly unlikely but technically possible).</p>
-        <p>I went digging to figure out exactly which script is interfering, expecting it to be something in the same room like the rat or the wandering pirates, but nope! The actual answer is a little weirder. Throughout the entire game, there's a tiny script constantly running in the background which does nothing but generate a random number every frame, and it saves that number into the same "temp" variable that the parrot uses. I have absolutely no idea what the purpose of this script could be. It's stored in the "copycrap" room, which is the Dial-A-Pirate copy protection screen at the beginning, but disabling it has no effect as far as I can tell.</p>
+        <p>Ok so, roughly every 13 to 16 seconds, the parrot makes a "squawk attempt". When a squawk attempt happens, the parrot checks three different conditions: <b>Guybrush is not currently talking to the Citizen of Mêlée, the camera is scrolled far enough to the right, and the camera is not currently scrolling</b>.</p>
+
+        <p>If all three conditions are true, then the attempt succeeds and the parrot squawks! Otherwise, nothing happens and the parrot waits another random amount of time before making another attempt.</p>
+
+        <p>The third condition is where things break, however. The game tries to check that the camera isn't moving, but the way it does this is by saving the camera's position to a variable, waiting a frame, and then comparing the camera's new position to the value from before. If both numbers are the same, then the check succeeds. The problem is that instead of using a dedicated local variable for the camera position, it just puts it into a shared "temp" variable, which is used all over the place in other scripts for all sorts of things - in other words, it <b>cannot reliably be used for anything that needs to persist across multiple frames,</b> because other things might need to use it in the meantime.</p>
+
+        <p>While all of this is happening, there's another script running in the background which <i>also</i> uses that same "temp" variable every frame for something completely unrelated. This means that when the parrot checks the variable expecting to find the camera position from the previous frame, it instead gets garbage data from the interfering script, and so the squawk attempt fails every time (unless the garbage number happens to be the same as the camera position, which is unlikely but technically possible).</p>
+
+        <p>I went digging to figure out exactly which script is interfering, expecting it to be something in the same room like the rat or the wandering pirates, but nope! The actual answer is a little weirder. Throughout the entire game, there's a tiny script constantly running in the background which does nothing but generate a random number every frame, and it saves that number into the "temp" variable. I have absolutely no idea what the purpose of this script could be. It's stored in the "copycrap" room, which is the Dial-A-Pirate copy protection screen at the beginning, but disabling it has no effect as far as I can tell.</p>
 
         <p>Anyway, we're now left with one more question - why <i>does</i> the parrot sometimes squawk right before Guybrush leaves the room? The reason has to do with the fact that every time SCUMM starts running a script, it can say whether or not that script should be paused during a cutscene (which means any time control is taken away from the player, such as while Guybrush is walking through the archway to the Docks). The parrot script <i>doesn't</i> pause during cutscenes, but the interfering script <i>does</i>, which means if a squawk attempt happens during the brief window when Guybrush is walking through the archway, it squawks!</p>
 
-        <p>This isn't actually the only way to make it squawk, through. All you have to do is put the game into a state that it considers a cutscene, which can be done in several ways. If you read LeChuck's note while standing near the parrot, for example, it will usually trigger while Guybrush is reading it (as indicated by the wings flapping), though the text itself gets delayed until he's done.</p>
+        <p>This isn't actually the only way to make it squawk, through. All you have to do is put the game into a cutscene state, which can be done in several ways. If you read LeChuck's note while standing near the parrot, for example, it will usually trigger while Guybrush is reading it (which we can tell because its wings flap), though the text itself gets delayed until he's done.</p>
 
         <img src="parrotnote.gif" class="screenshot">
 
-        <p>Also, in the demo versions of Secret of Monkey Island (both the Passport to Adventure demo and the standalone demo), the parrot actually works as intended, though the text saying "Braaaak!" hadn't been added yet. This makes sense, since the demos don't include the copy protection screen, which is where the interfering script is located. However it does make me wonder if it genuinely worked correctly at this point in development, or if it was always broken but they <i>accidentally fixed it</i> when compiling the demo by excluding the interfering script.</p>
+        <p>Also, in the demo versions of Secret of Monkey Island (both the Passport to Adventure demo and the standalone demo), the parrot actually works as intended, though the text saying <b>"Braaaak!"</b> hadn't been added yet. This makes sense, since the demos don't include the copy protection screen, which is where the interfering script is located. However it does make me wonder if it genuinely worked correctly at this point in development, or if it was always broken but they <i>accidentally fixed it</i> when compiling the demo by excluding the interfering script.</p>
 
         <img src="parrotdemo.gif" class="screenshot">
         
