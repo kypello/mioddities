@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Scabb Beach</title>
+        <link rel="stylesheet" href="../../styles.css" type="text/css">
+        <script src="../../jquery-4.0.0.min.js"></script>
+        <script src="../../setup_navbar.js"></script>
+        <link rel="icon" type="image/x-icon" href="/favicon.png">
+    </head>
+    <body>
+        <h1>Scabb Beach</h1>
+
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+        
+        <h2>A Familiar Moon</h2>
+
+        <p>The giant moon seen from Scabb Island's beach in the Special Edition is actually recycled from the MI1 Special Edition, with seemingly zero changes.</p>
+
+        <figure>
+            <img src="moon_comparison.png" class="image" height="420">
+            <figcaption>Left: Moon seen from Mêlée Island's dock. Right: Moon seen from Scabb Island's beach.</figcaption>
+        </figure>
+        
+        <figure>
+            <img src="moon_comparison.gif" class="image" height="420">
+            <figcaption>(Looks a little rough because of gif color compression, but I think it gets the point across.)</figcaption>
+        </figure>
+        
+        <p>Credit to UnseenHand for noticing this.</p>
+
+        <h2>Crusty Bart and Fink</h2>
+
+        <p>The demo contains some super janky-looking early art for Bart and Fink.</p>
+
+        <figure>
+            <img src="bart_fink_demo.png" class="pixel_image" height="576">
+            <figcaption>Demo</figcaption>
+        </figure>
+
+        <figure>
+            <img src="bart_fink_final.png" class="pixel_image" height="576">
+            <figcaption>Final game</figcaption>
+        </figure>
+        
+        <h2>Stray Boat</h2>
+
+        <p>In the demo, the Scabb Beach area contains an unused object, which looks like this:</p>
+
+        <img src="boat_demo.png" class="pixel_image" height="320">
+
+        <p>It's actually a tiny piece of the wrecked boat that ended up in Woodtick, although this version seems to extend down further than in the final game. I have no idea what it was doing on the beach. Maybe the boat was originally intended to appear there instead?</p>
+
+        <figure>
+            <img src="boat_comparison.gif" class="pixel_image" height="364">
+            <figcaption>Comparison of the unused demo boat against the Woodtick boat seen in the final game.</figcaption>
+        </figure>
+
+        <p>This early boat object is also the only object in any version of MI2 that I've found to use the extremely rare "BOMP" image format.</p>
+        
+        <h2>Bart's Head Turn</h2>
+
+        <p>The beach contains two clipping masks. One is meant to be used when Guybrush is in the foreground, and the other is meant to be used while he's further away.</p>
+
+        <figure>
+            <img src="zplane1.png" class="pixel_image" height="576">
+            <figcaption>"Foreground" clipping mask</figcaption>
+        </figure>
+        
+        <figure>
+            <img src="zplane2.png" class="pixel_image" height="576">
+            <figcaption>"Background" clipping mask</figcaption>
+        </figure>
+
+        <p>The main difference between the two is the addition of the sign and a rock for the "background" clipping mask. This is done so that when Guybrush moves "behind" the sign, for example, the game can switch clipping masks to make him appear "behind" it instead of in front.</p>
+
+        <p>Bizarrely, the "background" clipping mask also seems to have Bart's head turned the other way, which is something he only ever does in the closeup scene. This is impossible to see in-game, because the game only ever uses the "foreground" clipping mask when Guybrush is standing behind Bart.</p>
+
+        <p>If we force Bart to use his head-turn clipping mask and then make Guybrush walk behind him, it looks something like this:</p>
+
+        <img src="guybrush_clipped.png" class="pixel_image" height="432">
+
+        <p>Interestingly, Bart really did have his head turned the other way in the early demo art - though he was also sitting in a different spot.</p>
+        
+        <div class="nav_bar">
+            <div class="nav_button_container">
+                <a href="../" class="left_button"></a>
+            </div>
+            
+            <div class="home_button_container">
+                <a href="../" class="home_button">All</a>
+            </div>
+
+            <div class="nav_button_container">
+                <a href="../" class="right_button"></a>
+            </div>
+        </div>
+    </body>
+</html>

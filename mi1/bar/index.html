@@ -30,19 +30,19 @@
 
         <p>Cobb's closeup in the EGA version contains some unused graphics. There's an image of the word "Advertisement" which appears in the top left (as opposed to in the final game, where it's rendered as normal text), and a frame of his button with the text darker and the sparkle bigger. There's also an unused script that rapidly alternates between the two button frames, as if it's blinking on and off.</p>
 
-        <img src="cobbobjects.png" class="pixel_image" width="528">
+        <img src="cobb_objects.png" class="pixel_image" width="528">
 
         <p>Here's what it looks like with these things reimplemented:</p>
 
         <fig>
-            <img src="cobbunused.gif" class="screenshot">
+            <img src="cobb_unused.gif" class="screenshot">
             <figcaption>Cobb with unused graphics and animations</figcaption>
         </fig>
         
         <p>Compared to the final game:</p>
 
         <fig>
-            <img src="cobbfinal.gif" class="screenshot">
+            <img src="cobb_final.gif" class="screenshot">
             <figcaption>Cobb as he appears in the final game</figcaption>
         </fig>
 
@@ -53,31 +53,31 @@
         <p>In the EGA version, Mancomb is clearly sitting on a chair, but in the VGA versions, his chair is missing. The artist who did the VGA conversion for this scene seemingly forgot to draw it in.</p>
 
         <figure>
-            <img src="mancombchair.png" class="pixel_image" width="820">
+            <img src="mancomb_chair.png" class="pixel_image" width="820">
             <figcaption>Left: EGA. Right: VGA.</figcaption>
         </figure>
 
         <h2>Concealed Beverages</h2>
 
-        <p>All three Pirate Leaders are supposed to be sitting with their arms resting on the table, as can clearly be seen in their costume.</p>
+        <p>All three pirate leaders are supposed to be sitting with their arms resting on the table, as can clearly be seen in their costume.</p>
 
-        <img src="leadersfull.png" class="pixel_image" width="660">
+        <img src="leaders_full.png" class="pixel_image" width="660">
 
         <p>However, in both floppy versions, they were accidentally layered behind the table. This makes it look as if Blue and Green in particular are hiding their mugs under the table.</p>
 
         <p>This was eventually fixed in the CD version.</p>
 
         <figure>
-            <img src="leadersega.png" class="screenshot">
+            <img src="leaders_ega.png" class="screenshot">
             <figcaption>EGA floppy (VGA floppy looks the same)</figcaption>
         </figure>
 
         <figure>
-            <img src="leaderscd.png" class="screenshot">
+            <img src="leaders_cd.png" class="screenshot">
             <figcaption>CD</figcaption>
         </figure>
 
-        <p>Interestingly, at around 4:06:42 in the Video Game History Foundation's 30th anniversary Monkey Island stream, we see footage of the EGA version with the Pirate Leaders layered correctly. This commercial was created when the game was <i>near</i> the end of development, but not quite in its final state, as evidenced by the early title screen, which means the Pirate Leaders probably got messed up right at the last minute.</p>
+        <p>Interestingly, at around 4:06:42 in the Video Game History Foundation's 30th anniversary Monkey Island stream, we see footage of the EGA version with the pirate leaders layered correctly. This commercial was created when the game was <i>near</i> the end of development, but not quite in its final state, as evidenced by the early title screen, which means the pirate leaders probably got messed up right at the last minute.</p>
 
         <iframe width="1280" height="720" src="https://www.youtube.com/embed/ikaqus5_QIg?si=wHpevT1XQSSmtQ3z&amp;start=14802" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -87,11 +87,11 @@
 
         <p>In the EGA version, when the bar is full, the leftmost corner of Estevan's table doesn't correctly mask out Guybrush. Whenever he walks behind this part of the table, he'll appear "in front" of it very noticably.</p>
 
-        <img src="tablecorner.gif" class="screenshot">
+        <img src="table_corner.gif" class="screenshot">
 
         <p>Strangely, this stops being a problem as soon as the bar empties out.</p>
 
-        <img src="tableempty.png" class="screenshot">
+        <img src="table_empty.png" class="screenshot">
 
         <p>Transparency and clipping is a little weird in SCUMM. The engine <i>can</i> draw things using transparent pixels and layers like we would today, but it can only do so for <i>actors</i>, such as Guybrush. The rest of the screen is basically just a flat image that the actors are drawn on top of. This means if something that's part of the background is supposed to be "in front" of those actors, it has to make use of a slightly more rudimentary technique.</p>
 
@@ -99,7 +99,7 @@
 
         <p>Here's what the bar's clipping mask looks like:</p>
 
-        <img src="barzplane.png" class="pixel_image" width="1920">
+        <img src="bar_zplane.png" class="pixel_image" width="1920">
 
         <p>This looks about how we'd expect, right? The parts of the background that Guybrush is supposed to go <i>behind</i> (specifically, these three tables) are all colored white. So what's going wrong with the corner of that second table?</p>
 
@@ -107,53 +107,53 @@
 
         <p>Here's what the clipping masks for some of the pirates in the bar look like:</p>
 
-        <img src="piratezplanes.png" class="pixel_image" width="392">
+        <img src="pirate_zplanes.png" class="pixel_image" width="392">
 
         <p>That third one is where our problem is. Those are the two pirates sitting at Mancomb's table in the back, but that tiny corner of Estevan's table is also there in the bottom right. The developers didn't bother giving these two a proper clipping mask, opting instead to leave it black, but that means when this object is drawn over the background, the pure-black clipping mask overrides those few white pixels that are supposed to be on the end of the table.</p>
 
-        <img src="tablecomparison.gif" class="pixel_image" width="1544">
+        <img src="table_comparison.gif" class="pixel_image" width="1544">
 
         <p>This was fixed in the VGA versions.</p>
 
-        <img src="tablevga.png" class="screenshot">
+        <img src="table_vga.png" class="screenshot">
 
         <h2>Invisible Bandana</h2>
 
         <p>One of the pirates sitting at Estevan's table has a bandana around his head. In the EGA version, the bandana has two loose ends at the back, but they were removed in the VGA versions for unknown reasons. However, the clipping mask was never changed, so it still matches the EGA pirate's silhouette.</p>
 
         <figure>
-            <img src="bandanacomparison.png" class="pixel_image" width="976">
+            <img src="bandana_comparison.png" class="pixel_image" width="976">
             <figcaption>Left to right: EGA, VGA, clipping mask</figcaption>
         </figure>
 
-        <p>This means whenever Guybrush or the Cook walks behind this guy's head in the VGA versions, a tiny cutout shape of the bandana ends can be seen.</p>
+        <p>This means whenever Guybrush or the cook walks behind this guy's head in the VGA versions, a tiny cutout shape of the bandana ends can be seen.</p>
 
         <img src="bandana.gif" class="screenshot">
-        <img src="bandanapurple.gif" class="screenshot">
+        <img src="bandana_purple.gif" class="screenshot">
 
         <h2>Shrugging Pirate Leader</h2>
 
-        <p>When Guybrush first tells the Pirate Leaders <b>"I want to be a pirate!"</b>, in the brief pause before Blue responds with <b>"So what?"</b>, Green does a special "shrug" animation where he splays his hand out. It's extremely easy to miss.</p>
+        <p>When Guybrush first tells the pirate leaders <b>"I want to be a pirate!"</b>, in the brief pause before Blue responds with <b>"So what?"</b>, Green does a special "shrug" animation where he splays his hand out. It's extremely easy to miss.</p>
 
-        <img src="greenshrug1.gif" class="screenshot">
+        <img src="green_shrug_1.gif" class="screenshot">
 
         <p>He also does the same animation repeatedly while Blue says <b>"To be a pirate ye must also be a  foul-smelling, grog-swilling pig."</b></p>
 
-        <img src="greenshrug2.gif" class="screenshot">
+        <img src="green_shrug_2.gif" class="screenshot">
 
         <h2>Third Hole</h2>
 
         <p>In the EGA version, two holes can be seen on the wall at the back of the bar when it's full, but a third hole appears after the bar empties out.</p>
 
-        <img src="holescomparison.png" class="pixel_image" width="712">
+        <img src="holes_comparison.png" class="pixel_image" width="712">
 
         <p>This happens because image for the pirate leaning against the wall covers the spot where the hole should be, but doesn't actually have it drawn in.</p>
 
-        <img src="holepirate.png" class="pixel_image" width="256">
+        <img src="hole_pirate.png" class="pixel_image" width="256">
 
         <p>This was fixed in the VGA versions, so that all three holes can be seen at all times.</p>
 
-        <img src="cdholes.png" class="screenshot">
+        <img src="cd_holes.png" class="screenshot">
         
         <div class="nav_bar">
             <div class="nav_button_container">

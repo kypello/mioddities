@@ -28,10 +28,10 @@
         
         <h2>Cauldron O' Fear</h2>
 
-        <p>The cauldron in the Voodoo Shop is an <i>actor</i>, which means it's a special entity that can move freely around the screen and perform complex animations. However, the room also contains an unused version of the cauldron as an <i>object</i> instead of an actor. This means it can't move and can only be animated in very limited ways. It exists as EGA artwork in all three versions due to being unused.</p>
+        <p>The cauldron in the voodoo shop is an <i>actor</i>, which means it's a special entity that can move freely around the screen and perform complex animations. However, the room also contains an unused version of the cauldron as an <i>object</i> instead of an actor. This means it can't move and can only be animated in very limited ways. It exists as EGA artwork in all three versions due to being unused.</p>
 
         <figure>
-            <img src="cauldroncomparison.gif" class="pixel_image" width="752">
+            <img src="cauldron_comparison.gif" class="pixel_image" width="752">
             <figcaption>Left: cauldron object (unused). Right: cauldron actor (final).</figcaption>
         </figure>
 
@@ -39,7 +39,7 @@
 
         <p>If enabled, it doesn't move or animate, and has no clipping mask (meaning Guybrush and the Voodoo Lady don't get clipped behind it). It's also tagged as "cauldron o' fear", and interacting with it causes Guybrush to say <b>"I can't.  I'm o'feared of it."</b></p>
 
-        <img src="earlycauldron.gif" class="screenshot">
+        <img src="early_cauldron.gif" class="screenshot">
 
         <p>It's likely that the cauldron was supposed to be there at all times when this version was created, and was redone as an actor when the idea of it rising out of the floor came about.</p>
 
@@ -53,13 +53,13 @@
 
         <p>Interestingly, the same thing <i>isn't</i> possible in either of the demos, because the game waits until the screen is done scrolling before giving control back to the player, which feels cleaner to me.</p>
 
-        <img src="demotransition.gif" class="screenshot">
+        <img src="demo_transition.gif" class="screenshot">
 
         <h2>Smoking Statue</h2>
 
-        <p>In the demo, the Voodoo Shop contains an unused variation of the "Charles Atlas" statue, which uses darker colors and has smoke coming out of the orb that it's holding. Instead of being an object, it's drawn into the background itself, way off to the right beyond what the player can see.</p>
+        <p>In the demo, the voodoo shop contains an unused variation of the "Charles Atlas" statue, which uses darker colors and has smoke coming out of the orb that it's holding. Instead of being an object, it's drawn into the background itself, way off to the right beyond what the player can see.</p>
 
-        <img src="smokingstatue.png" class="pixel_image" width="216">
+        <img src="smoking_statue.png" class="pixel_image" width="216">
 
         <p>I have no idea what the story behind this could have been. However, I think it's most likely just a random remnant from the process of drawing the background that accidentally got exported with the rest of the image, rather than anything exciting.</p>
 
@@ -67,12 +67,12 @@
 
         <p>In the standalone demo, when talking to the Voodoo Lady, she'll try to guess your birthday. She'll start by randomly guessing months until you say yes to one of them, then she'll try to guess the day by playing a game of higher/lower with you until you tell her she guessed correctly.</p>
         
-        <img src="demobirthday.png" class="screenshot">
+        <img src="demo_birthday.png" class="screenshot">
 
         <p>Later, when talking to the Citizen of Mêlée, you'll get a chance to ask him for the location of Monkey Island. He'll respond by giving you coordinates (in "longitude/latitude" order, oddly). This appears unrelated, but the coordinates actually depend on the birthday you told the Voodoo Lady earlier! The game takes the month and day and plugs them into a slightly-confusing algorithm which spits out a set of coordinates.</p>
 
         <figure>
-            <img src="democoordinates.png" class="screenshot">
+            <img src="demo_coordinates.png" class="screenshot">
             <figcaption>Monkey Island is located somewhere in Ontario</figcaption>
         </figure>
         
@@ -94,15 +94,15 @@
 
         <p>At the end of the demo, there are several questions which were part of a contest. You could mail your answers in to Lucasfilm Games for a chance to win various prizes.</p>
 
-        <img src="democontest.png" class="screenshot">
+        <img src="demo_contest.png" class="screenshot">
 
         <p>One of the questions is <b>"What are the coordinates of Monkey Island?"</b>. Because players were instructed to send their date of birth along with their answers, Lucasfilm could use it to verify their answer!</p>
         
         <h2>Null Island</h2>
 
-        <p>The logic for the Monkey Island coordinates actually only runs if the player says no to at least one of the Voodoo Lady's birthday guesses. The programmers seemingly didn't account for the edge case where her first guess happens to be correct. The result is that if you say yes to whatever she says first, then the Citizen of Mêlée will tell you that Monkey Island is located at 0,0.</p>
+        <p>The logic for the Monkey Island coordinates actually only runs if the player says no to at least one of the Voodoo Lady's birthday guesses. The programmers didn't account for the edge case where her first guess happens to be correct. This means that if you say yes to whatever she says first, then the Citizen of Mêlée will tell you that Monkey Island is located at 0,0.</p>
 
-        <img src="nullisland.png" class="screenshot">
+        <img src="null_island.png" class="screenshot">
 
         <div class="nav_bar">
             <div class="nav_button_container">

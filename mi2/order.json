@@ -1,5 +1,6 @@
 {
     "rooms": [
+        "shore",
         "woodtick",
         "bar",
         "wally",
@@ -9,6 +10,7 @@
         "boutique"
     ],
     "nice_names": {
+        "shore": "Scabb Beach",
         "woodtick": "Woodtick",
         "bar": "Bloody Lip",
         "wally": "Wally's House",

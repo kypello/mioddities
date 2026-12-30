@@ -28,33 +28,33 @@
         
         <h2 id="megaskip">The Megaskip</h2>
 
-        <p>By executing a precise series of actions, it's possible to trigger the ending sequence early inside the Church in the CD version, skipping most of the game.</p>
+        <p>By executing a precise series of actions, it's possible to trigger the ending sequence early inside the church in the CD version, skipping most of the game.</p>
         
         <iframe class="screenshot" src="https://www.youtube.com/embed/KI8taDjYyJM?si=R7BGXO9tviGmaKM4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-        <p>In order to pull this off, we need the map, and either the compass or the note of credit. Once we have both of those, we can do the Megaskip by performing the following actions:</p>
+        <p>In order to pull this off, we need the map, and either the compass or the note of credit. Once we have both of those, we can do the megaskip by performing the following actions:</p>
 
         <p>First, we send the storekeeper off to Carla's house.</p>
 
         <p>Then we perform an item slide using either the compass or the note of credit, <a href="../store/#itemslide">as explained here</a>.</p>
 
-        <p>Next, we position Guybrush in the doorway to the Church (making sure the door is open), but we don't go inside yet.</p>
+        <p>Next, we position Guybrush in the doorway to the church (making sure the door is open), but we don't go inside yet.</p>
 
-        <p>Instead, we open the map, then close it, and quickly enter the Church <i>while Guybrush is putting away the map</i>.</p>
+        <p>Instead, we open the map, then close it, and quickly enter the church <i>while Guybrush is putting away the map</i>.</p>
 
         <p>Now that we're in the church, we click once to trigger the ending sequence (clicking more than once crashes the game).</p>
 
-        <p>From here, it's possible to complete the game normally, but there are some glitchy side effects. Most obviously, the priest and wedding guests are missing, the map and Shipyard have their normal music playing instead of LeChuck's theme, and the game keeps trying to put Guybrush's name next to him on the map when it shouldn't be there.</p>
+        <p>From here, it's possible to complete the game normally, but there are some glitchy side effects. Most obviously, the priest and wedding guests are missing, the map and shipyard have their normal music playing instead of LeChuck's theme, and the game keeps trying to put Guybrush's name next to him on the map when it shouldn't be there.</p>
 
         <p>If we attempt the skip while Stan is active, the game tries to run both cutscenes simultaneously and goes completely off the rails.</p>
 
-        <img src="megaskipstan.gif" class="screenshot">
+        <img src="megaskip_stan.gif" class="screenshot">
 
-        <p>If we land in the Alley while Shinetop is active, the game completely shits itself and freezes with a black screen.</p>
+        <p>If we land in the alley while Shinetop is active, the game completely shits itself and freezes with a black screen.</p>
 
-        <img src="megaskipshinetop.gif" class="screenshot">
+        <img src="megaskip_shinetop.gif" class="screenshot">
 
-        <p>And in case you're wondering what happens if we land on the Dock while Stan's waiting to see us off, it's actually impossible, because the game won't let the storekeeper chase happen after we've recruited Carla.</p>
+        <p>And in case you're wondering what happens if we land on the dock while Stan's waiting to see us off, it's actually impossible, because the game won't let the storekeeper chase happen after we've recruited Carla.</p>
 
         <p>Ok, so, how does this skip work? What's actually going on here? The answer is pretty convoluted, because it involves several unrelated things all lining up perfectly, but I'll do my best to explain each of them.</p>
 
@@ -62,7 +62,7 @@
 
         <p>For example, at the beginning of Part 3, we have to click to make Guybrush to stand up. The game switches to a unique click script that simply makes Guybrush stand, and then it switches back to the default click script.</p>
 
-        <img src="part3click.gif" class="screenshot">
+        <img src="part3_click.gif" class="screenshot">
 
         <p>The important thing to remember here is that the click script is really just a regular script like any other, and the variable that tells the game which script is currently the "click script" is just a number. The only thing special about it is that whenever the player clicks, the game checks that number, and then runs whichever script is sitting in that slot.</p>
 
@@ -77,7 +77,7 @@
     <var>click_script</var> = <str>4</str>   <com>// script 4 is the default click script</com></pre>
         </div>
 
-        <p>Script 201 itself isn't really relevent for the Megaskip - all it does is start the "following the storekeeper" music if you click on the archway - but the <i>number</i> is important. Scripts 1-199 are all global scripts, meaning they're the same no matter which room you're in, but any script with a number <i>higher</i> than that (so, 200 and up) is a local script. This means they're different depending on which room is currently loaded. So, script 201 in High Street is completely different from, say, script 201 in the Church, even though they share the same "slot".</p>
+        <p>Script 201 itself isn't really relevent for the megaskip - all it does is start the "following the storekeeper" music if you click on the archway - but the <i>number</i> is important. Scripts 1-199 are all global scripts, meaning they're the same no matter which room you're in, but any script with a number <i>higher</i> than that (so, 200 and up) is a local script. This means they're different depending on which room is currently loaded. So, script 201 in High Street is completely different from, say, script 201 in the church, even though they share the same "slot".</p>
 
         <p>Because script 201 is a local script that only exists in High Street, the game has to make sure to change the click script back to the default as soon as you leave the area - otherwise, a click might trigger some other script in another area just because it happens to share the same slot.</p>
 
@@ -94,13 +94,13 @@
 
         <p>I don't think this if-statement is necessary. The map sets its own click script when opened, and High Street is going to change it back to 201 either way, so there's no reason for this check to even exist - and removing the if-statement doesn't break anything, as far as I can tell.</p>
 
-        <p>However, the fact that this is programmed in this weird specific way is what makes the Megaskip possible. See, this if-statement is probably <i>meant</i> to check if the screen is changing from High Street to the map, but what it <i>actually</i> checks is whether the script that handles opening and closing the map is currently running. This <i>shouldn't</i> make any difference, because opening and closing the map happens in a cutscene, so it's not possible to make the game load any other room while this is happening... unless we performed an <a href="../store/#itemslide">item slide</a>!</p>
+        <p>However, the fact that this is programmed in this weird specific way is what makes the megaskip possible. See, this if-statement is probably <i>meant</i> to check if the screen is changing from High Street to the map, but what it <i>actually</i> checks is whether the script that handles opening and closing the map is currently running. This <i>shouldn't</i> make any difference, because opening and closing the map happens in a cutscene, so it's not possible to make the game load any other room while this is happening... unless we performed an <a href="../store/#itemslide">item slide</a>!</p>
 
         <img src="megaskip.gif" class="screenshot">
 
-        <p>So, here's what's happening: we get Guybrush into position, then open the map. When we close the map, the game reloads the High Street room, sees that the storekeeper chase is currently active, and sets the click script to 201. Then, <i>while Guybrush is in the middle of putting away the map</i>, we take advantage of the item slide to quickly enter the church. The game unloads High Street, so it checks whether the opening-and-closing-the-map script is running, sees that it is, and leaves the click script as-is. Now we've gotten into the church, but with the click script is still set to 201 - which, in this room, happens to be the script that triggers the ending sequence. So now, with a single click, we can execute the Megaskip and finish the game!</p>
+        <p>So, here's what's happening: we get Guybrush into position, then open the map. When we close the map, the game reloads the High Street room, sees that the storekeeper chase is currently active, and sets the click script to 201. Then, <i>while Guybrush is in the middle of putting away the map</i>, we take advantage of the item slide to quickly enter the church. The game unloads High Street, so it checks whether the opening-and-closing-the-map script is running, sees that it is, and leaves the click script as-is. Now we've gotten into the church, but with the click script is still set to 201 - which, in this room, happens to be the script that triggers the ending sequence. So now, with a single click, we can execute the megaskip and finish the game!</p>
 
-        <p>Credit to Saruya and Swimfan from the Speedy Adventures discord for discovering the Megaskip.</p>
+        <p>Credit to Saruya and Swimfan from the Speedy Adventures discord for discovering the megaskip.</p>
 
         <h2>Priest Text Colors</h2>
 

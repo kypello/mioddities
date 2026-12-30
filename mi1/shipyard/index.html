@@ -64,9 +64,9 @@
 <com>???</com>                    : <com>450</com></pre>
         </div>
 
-        <p>The end result of this is that rejecting the porthole defoggers will have no effect on the price of the ship, because the game thinks they're worth zero pieces of eight.</p>
+        <p>The end result of this is that the porthole defoggers have no effect on the price of the ship, because the game thinks they're worth zero pieces of eight.</p>
 
-        <img src="freedefoggers.gif" class="screenshot">
+        <img src="free_defoggers.gif" class="screenshot">
 
         <h2>Lousy Deal</h2>
 
@@ -76,7 +76,7 @@
 
         <p>Secondly, we can tell him we're not interested and try to walk away up to three times. He'll lower the price by 1000 the first time, then by 500, and then by 100, but after walking away for the fourth time he'll stop trying. This brings us down to 3700 pieces of eight - low enough for us to buy if we offer 4000 or 5000.</p>
 
-        <img src="stanmad.png" class="screenshot">
+        <img src="stan_mad.png" class="screenshot">
 
         <p>Thirdly, we can make offers of our own. We can choose to offer 2000, 3000, 4000, or 5000 at any time. If the offer is <i>greater than or equal to</i> the current price, Stan will accept and sell us the ship, otherwise he'll raise or lower the price depending on the offer. The way this happens is a little confusing to explain, but I'll do my best.</p>
 
@@ -90,7 +90,7 @@
 <var>previous_offer</var> = <var>new_offer</var></pre>
         </div>
 
-        <p>It's not super easy to wrap your head around what this does in practice, so here's a more intuitive way of conceptualizing what's actually happening:</p>
+        <p>It's not super easy to wrap your head around what this does in practice, so here's a more intuitive way of conceptualizing it:</p>
 
         <p>The first offer creates a permanent reference point locked to that offer, which represents a "price change" of zero. Every offer higher than that reference point lowers the price by an additional 500, and every offer <i>lower</i> than the reference point <i>raises</i> the price by an additional 500. Because of this, our initial offer creates a sort of "window" of possible price changes that we can access through this method.</p>
 
@@ -128,13 +128,13 @@
 
         <p>All together, the lowest possible price will be 2200 pieces of eight - <i>just barely</i> too expensive to buy with 2000, but affordable with an offer of 3000 or higher. When he accepts, he'll say a special line where he shouts the offer incredulously.</p>
 
-        <img src="stanprices.gif" class="screenshot">
+        <img src="stan_prices.gif" class="screenshot">
 
         <p>Then there's an unused line that's supposed to trigger if you manage to buy the ship for 2000, which isn't possible:</p>
 
         <p><b>"TWO THOUSAND LOUSY PIECES OF EIGHT!?!"</b></p>
 
-        <img src="stan2000.png" class="screenshot">
+        <img src="stan_2000.png" class="screenshot">
 
         <p>However, if it wasn't for the porthole defoggers glitch from earlier, we could actually deduct an extra 450 from the price - enough to push it over the edge and let us buy the ship for 2000! I'm sure this isn't a coincidence - they probably fine-tuned the numbers specifically so that you could buy it for 2000 if you min-maxxed everything, but overlooked the fact that the porthole defoggers make this impossible.</p>
 
@@ -143,27 +143,27 @@
         <p>Internally, SCUMM has no distinction between inventory items and hotspots in the environment - both are the same type of data structure, known as "objects". Any object <i>can</i> have a graphical representation within a scene, and <i>can</i> be placed in Guybrush's inventory. Items that can be picked up will typically have both a visual representation in the environment, <i>and</i> code telling it how to behave when it's in your inventory, while items that <i>only ever</i> exist in the inventory will just be defined in code with no graphics attached (the icons in the CD version are handled completely separately).</p>
 
         <figure>
-            <img src="objectsexamples.png" class="pixel_image">
+            <img src="objects_examples.png" class="pixel_image">
             <figcaption>Simplified representation. Each of these three rows is a single object.</figcaption>
         </figure>
 
-        <p>When we leave the Shipyard, Stan will give us a magnetic compass on our way out, and <i>this</i> item is a peculiar exception to the pattern I just described. Even though it only ever exists in our inventory, it <i>does</i> have a very small (8x8) image attached to it, for some reason.</p>
+        <p>When we leave the shipyard, Stan will give us a magnetic compass on our way out, and <i>this</i> item is a peculiar exception to the pattern I just described. Even though it only ever exists in our inventory, it <i>does</i> have a very small (8x8) image attached to it, for some reason.</p>
 
         <img src="compass.png" class="pixel_image" width="128">
 
         <p>If made visible, it appears on the roof of Stan's office, on the second S in the sign.</p>
 
-        <img src="compassvisible.png" class="screenshot">
+        <img src="compass_visible.png" class="screenshot">
 
-        <p>But even though it's normally invisible, it's still <i>interactable</i> as long as it's not yet in your inventory! If you visit the Shipyard before finishing the trials and mouse over this tiny invisible spot on the S, you can highlight the compass and make Guybrush look at it.</p>
+        <p>But even though it's normally invisible, it's still <i>interactable</i> as long as it's not yet in your inventory! If you visit the shipyard before finishing the trials and mouse over this tiny invisible spot on the S, you can highlight the compass and make Guybrush look at it.</p>
 
-        <img src="compassinvisible.gif" class="screenshot">
+        <img src="compass_invisible.gif" class="screenshot">
 
         <p>But what the heck is this image supposed to be, anyway? It certainly doesn't fit in that spot on the roof.</p>
 
         <p>It's actually identical to the rightmost of these two shapes (hooks? bolts?) at the bottom of this bollard that the expensive ship is tethered to, way on the other side of the room.</p>
 
-        <img src="compassbollard.png" class="pixel_image" width="520">
+        <img src="compass_bollard.png" class="pixel_image" width="520">
         
         <p>So what's going on here? Why is the image for the "magnetic compass" a duplicate of this section of the background, and why is it in a completely different spot from the part of the background it's copying?</p>
 
@@ -175,24 +175,24 @@
 
         <p>So, there'd be a single image file that contains the room background on one side, and then each object is drawn "out of bounds" to the right of the main image. Each object is then automatically cut out and turned into its own separate image resource along with the main background, before being packed into the game.</p>
 
-        <p>Maybe the magnetic compass <i>used</i> to exist in a different room that was <i>horizontally shorter</i> before being moved to the Shipyard, and that bollard happens to be in the same spot as the original image for the compass, which used to be safely "out of bounds" in the compass's native room - hence why the compass now takes on the appearance of part of the bollard?</p>
+        <p>Maybe the magnetic compass <i>used</i> to exist in a different room that was <i>horizontally shorter</i> before being moved to the shipyard, and that bollard happens to be in the same spot as the original image for the compass, which used to be safely "out of bounds" in the compass's native room - hence why the compass now takes on the appearance of part of the bollard?</p>
 
         <figure>
-            <img src="roommockup.png" class="pixel_image" width="1920">
-            <figcaption>Top: Mockup of a hypothetical room containing the compass as a hotspot.<br/>Bottom: The Shipyard with the portions of the image corresponding to both the compass image and the compass's intended location in the previous image highlighted.</figcaption>
+            <img src="room_mockup.png" class="pixel_image" width="1920">
+            <figcaption>Top: Mockup of a hypothetical room containing the compass as a hotspot.<br/>Bottom: The shipyard with the portions of the image corresponding to both the compass image and the compass's intended location in the previous image highlighted.</figcaption>
         </figure>
 
-        <p>The object IDs in the floppy versions would seem to back this theory up. Nearly all of the objects in the Shipyard occupy the range of IDs between 671 and 712, but the compass is an outlier with ID 800, which implies it could have been moved from a different room. So where could it have been?</p>
+        <p>The object IDs in the floppy versions would seem to back this theory up. Nearly all of the objects in the shipyard occupy the range of IDs between 671 and 712, but the compass is an outlier with ID 800, which implies it could have been moved from a different room. So where could it have been?</p>
 
-        <p>IDs 801 to 818 are all objects on the Ghost Ship deck. It's <i>possible</i> that the compass was here, but the placement doesn't make any sense, since it would have been floating in the air. On the other side, we have IDs 792 to 797, corresponding to objects in Captain Smirk's closeup (in fact, they're all bits of his face), which definitely isn't right. Then we have IDs 798 and 799, which... don't exist. Maybe there was a (presumably very small) cut room containing objects 798, 799, and 800, which could be where our compass came from?</p>
+        <p>IDs 801 to 818 are all objects on the ghost ship deck. It's <i>possible</i> that the compass was here, but the placement doesn't make any sense, since it would have been floating in the air. On the other side, we have IDs 792 to 797, corresponding to objects in Captain Smirk's closeup (in fact, they're all bits of his face), which definitely isn't right. Then we have IDs 798 and 799, which... don't exist. Maybe there was a (presumably very small) cut room containing objects 798, 799, and 800, which could be where our compass came from?</p>
 
-        <p>We've gone wildly into the territory of informed speculation now, but I think the most likely place for this hypothetical missing room would be on the Ghost Ship somewhere, considering how these object IDs are next to the ones for the Ghost Ship deck, and the fact that the Ghost Ship is a very self-contained area with the compass being the only "external" item you need once you're on board. Maybe the Ghost Ship had a reachable crow's nest, much like the Sea Monkey does? Or maybe it was on the upper deck where the helm probably would have been, and where you'd expect to find a compass, which is blocked by a dog in the finished game?</p>
+        <p>We've gone wildly into the territory of informed speculation now, but I think the most likely place for this hypothetical missing room would be on the ghost ship somewhere, considering how these object IDs are next to the ones for the ghost ship deck, and the fact that the ghost ship is a very self-contained area with the compass being the only "external" item you need once you're on board. Maybe the ghost ship had a reachable crow's nest, much like the Sea Monkey does? Or maybe it was on the upper deck where the helm probably would have been, and where you'd expect to find a compass, which is blocked by a dog in the finished game?</p>
 
-        <img src="ghostshippossibilities.png" class="pixel_image" width="1440">
+        <img src="ghost_ship_possibilities.png" class="pixel_image" width="1440">
 
         <p>The high-up placement of the compass, plus the fact that it hasn't been given a walk-to position (for reference, Guybrush can't move in the Sea Monkey's crow's nest) makes the crow's nest idea seem slightly more likely to me.</p>
 
-        <p>It's also worth noting how the Ghost Ship room IDs are laid out:</p>
+        <p>It's also worth noting how the ghost ship room IDs are laid out:</p>
 
         <div class="code_container">
             <pre class="code">
@@ -205,7 +205,7 @@
 <var>77</var> : <str>gh_deck</str>     <com>(main deck)</com></pre>
         </div>
 
-        <p>The IDs of all six Ghost Ship rooms are within the range of 71 to 77, but they conspicuously skip over number 76. Room 76 isn't <i>missing</i> - it's Smirk's closeup - but the fact that the Ghost Ship rooms are <i>almost</i> contiguous but with a <i>one-room gap</i> suggests that something could have been cut during an early stage of development, with something else then filling its slot in the room order.</p>
+        <p>The IDs of all six ghost ship rooms are within the range of 71 to 77, but they conspicuously skip over number 76. Room 76 isn't <i>missing</i> - it's Smirk's closeup - but the fact that the ghost ship rooms are <i>almost</i> contiguous but with a <i>one-room gap</i> suggests that something could have been cut during an early stage of development, with something else then filling its slot in the room order.</p>
 
         <p>All of this is of course very heavy speculation. Nearby rooms <i>tend</i> to have similar room numbers, and objects within a room <i>tend</i> to have similar object numbers, but it's not a rigid pattern and there are countless exceptions throughout the game. We can't draw any reliable conclusions here.</p>
 
@@ -215,33 +215,33 @@
 
         <p>If triggered, Guybrush will say <b>"Just give me the goddamned ship."</b>, and the game skips straight to the point where Stan sells you the ship.</p>
 
-        <img src="guybrushgoddamned.png" class="screenshot">
+        <img src="guybrush_god_damned.png" class="screenshot">
 
-        <p>Although this line is unused, Dominic Armato recorded it anyway for the Special Edition - only he says "gold-darned" instead, because they must have needed it to be family-friendly.</p>
+        <p>Although this line is unused, Dominic Armato recorded it anyway for the Special Edition - only he says "gold-darned" instead, because it has to be family-friendly, I guess.</p>
 
         <h2>Hungry Machine</h2>
 
         <p>If you try to put a piece of eight in the grog machine, it will swallow it and not give you anything.</p>
 
-        <img src="grogcash.gif" class="screenshot">
+        <img src="grog_cash.gif" class="screenshot">
 
         <p>There's no upper limit on how much money you can put in, which means if you keep doing it before buying everything you need, you'll eventually softlock yourself.</p>
 
-        <img src="grogsoftlock.gif" class="screenshot">
+        <img src="grog_softlock.gif" class="screenshot">
 
         <p>If you buy everything and <i>then</i> do this with the rest of your money, you can get some unique dialogue when talking to Stan: <b>"Actually, I don't have any cash."</b></p>
 
-        <img src="nocash.gif" class="screenshot">
+        <img src="no_cash.gif" class="screenshot">
 
         <p>Also, if you try to do this, you'll encounter a very strange glitch in which trying to put a piece of eight into the machine will fail exactly 40% of the time (yes, really). Your 1st, 2nd, and 4th attempts will work normally, while your 3rd and 5th attempts are met with "that doesn't seem to work", and then the same pattern repeats indefinitely. I've tried very hard to get to the bottom of this and come up short. Maybe if I figure it out some day, it can get its own section.</p>
 
-        <img src="grogglitch.gif" class="screenshot">
+        <img src="grog_glitch.gif" class="screenshot">
 
         <h2>Flickering Flames</h2>
 
-        <p>The Shipyard contains a whopping nine unused animation frames for the six small flames below the sign on Stan's office, as well as a partially-implemented script to make them flicker, much like the larger braziers.</p>
+        <p>The shipyard contains a whopping nine unused animation frames for the six small flames below the sign on Stan's office, as well as a partially-implemented script to make them flicker, much like the larger braziers.</p>
 
-        <img src="officeflames.gif" class="screenshot">
+        <img src="office_flames.gif" class="screenshot">
 
         <p>In the actual game, they don't animate. Maybe the developers weren't happy with how it looked?</p>
 
@@ -249,22 +249,22 @@
 
         <p>In the VGA versions, every room gets its own unique 256-color palette. However, the developers chose to keep some sections of the palette the same in every room, allowing those colors serve as a "universal" palette that actors, inventory items, and UI can all use, while leaving the rest of the palette free for each room to do what it wants with. This is why characters and UI generally look the same no matter which room you're in.</p>
 
-        <p>In the Shipyard, the CD version breaks this design pattern by meddling with the "universal" palette for no discernible reason. The most noticable effect of this is that the yellow petals become a sickly green color, but many other items are also affected.</p>
+        <p>In the shipyard, the CD version breaks this design pattern by meddling with the "universal" palette for no discernible reason. The most noticable effect of this is that the yellow petals become a sickly green color, but many other items are also affected.</p>
 
-        <img src="itemcolors.png" class="screenshot">
+        <img src="item_colors.png" class="screenshot">
 
         <p>Guybrush himself looks very slightly different, as well. The midtone on his trousers and shoes is more of a dark brown instead of grey.</p>
 
         <figure>
-            <img src="guybrushcomparison.png" class="pixel_image" width="420">
+            <img src="guybrush_comparison.png" class="pixel_image" width="420">
             <figcaption>Left: Normal Guybrush. Right: Shipyard Guybrush.</figcaption>
         </figure>
 
-        <p>The VGA floppy version doesn't have inventory icons, but taking a look at the Shipyard palette shows that it's completely normal, which means this is a CD innovation.</p>
+        <p>The VGA floppy version doesn't have inventory icons, but taking a look at the shipyard palette shows that it's completely normal, which means this is a CD innovation.</p>
 
         <p>Here's a comprehensive comparison of every affected item, including those that aren't obtainable during Part 1, although most of them are barely noticable:</p>
 
-        <img src="itemcomparisons.png" class="pixel_image" width="822">
+        <img src="item_comparisons.png" class="pixel_image" width="822">
 
         <div class="nav_bar">
             <div class="nav_button_container">
